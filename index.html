@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=800">, maximum-scale=5.0" />
   <title>RutApp - Tu Ruta, Tu Ritmo, Tu Ciudad</title>
   <!-- Google Fonts para replicar la tipografía condensed impactante y sans-serif limpia -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -824,7 +824,18 @@
   white-space: normal !important;
   word-wrap: break-word !important;
 	}
+.phone-mockup-img {
+  width: 155px !important;
+  max-width: 42% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
 
+.hero-section {
+  overflow-x: hidden !important;
+  width: 100% !important;
+}
   </style>
 </head>
 <body>
@@ -834,9 +845,8 @@
     <!-- ================= SECCIÓN 1: HERO ================= -->
     <section class="hero-section">
       <!-- Mockup Smartphone Izquierdo -->
-      <img src="IMG_5412.PNG" alt="Mockup de RutApp" class="phone-mockup-img" />
-
-      <!-- Columna Derecha: Logo, Redes, Titular y Selector de Idiomas -->
+	<img src="IMG_5412.PNG" alt="Mockup de RutApp" style="width: 155px; max-width: 42%; height: auto; flex-shrink: 0;" />
+           <!-- Columna Derecha: Logo, Redes, Titular y Selector de Idiomas -->
       <div class="hero-right">
         <header class="top-bar">
           <!-- Logotipo RutApp -->
