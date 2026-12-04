@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RutApp - Tu Ruta, Tu Ritmo, Tu Ciudad</title>
+  <!-- Google Fonts para replicar la tipografía condensed impactante y sans-serif limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark-blue: #18273e;
+      --bg-light-gray: #d8dee4;
+      --bg-footer: #dde2e7;
+      --text-white: #ffffff;
+      --text-dark: #18273e;
+      --accent-blue: #1b6ce5;
+      --font-display: 'Anton', Impact, sans-serif;
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0e1624;
+      font-family: var(--font-body);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor maestro con proporción exacta y escalado fluido para mantener distribución intacta en móvil */
+    .page-canvas {
+      width: 100%;
+      max-width: 562px; /* Ancho de referencia base para mantener nitidez en escritorio y 100% en móvil */
+      background-color: var(--bg-dark-blue);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ================= SECCIÓN 1: HERO SUPERIOR ================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 562 / 338;
+      background: linear-gradient(180deg, rgba(16, 28, 46, 0.82) 0%, rgba(24, 39, 62, 0.88) 100%),
+                  url('https://c.files.bbci.co.uk/D159/production/_97039535_caracas.jpg') center/cover no-repeat;
+      padding: 4.5% 5% 3% 5%;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Mockup del Teléfono Izquierda */
+    .phone-mockup {
+      width: 31%;
+      height: 92%;
+      background: #111;
+      border-radius: 22px;
+      padding: 2.2%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 0 1.5px #555;
+      position: relative;
+      z-index: 2;
+      margin-left: 1%;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #f4f6f9;
+      border-radius: 17px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 38%;
+      height: 4%;
+      background: #111;
+      border-radius: 10px;
+      margin: 3% auto 1%;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1b365d 0%, #2b548e 100%);
+      color: white;
+      padding: 6% 7% 12%;
+      font-size: clamp(6px, 1.5vw, 9px);
+    }
+
+    .app-header-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+      margin-bottom: 6%;
+    }
+
+    .app-greeting {
+      font-weight: 700;
+      font-size: clamp(7.5px, 1.9vw, 11px);
+    }
+
+    .app-subgreeting {
+      font-size: clamp(5px, 1.2vw, 7px);
+      opacity: 0.85;
+    }
+
+    .app-search-bar {
+      background: white;
+      margin: -8% 6% 4%;
+      border-radius: 12px;
+      padding: 4% 6%;
+      font-size: clamp(5px, 1.2vw, 7.5px);
+      color: #666;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-card {
+      background: white;
+      margin: 2% 6%;
+      border-radius: 8px;
+      padding: 5% 6%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .app-balance-label {
+      font-size: clamp(4.5px, 1.1vw, 6.5px);
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .app-balance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2%;
+    }
+
+    .app-balance-amount {
+      font-weight: 800;
+      color: #18273e;
+      font-size: clamp(7.5px, 1.9vw, 11px);
+    }
+
+    .app-btn-recargar {
+      background: #1b6ce5;
+      color: white;
+      border-radius: 8px;
+      padding: 2% 6%;
+      font-size: clamp(4.5px, 1.1vw, 6.5px);
+      font-weight: 700;
+    }
+
+    .app-action-btn {
+      background: #f8f9fb;
+      border: 1px solid #e3e8ee;
+      border-radius: 6px;
+      padding: 4%;
+      text-align: center;
+      margin: 2% 6%;
+      font-size: clamp(5px, 1.2vw, 7px);
+      font-weight: 700;
+      color: #18273e;
+    }
+
+    .app-bottom-nav {
+      margin-top: auto;
+      background: white;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-around;
+      padding: 4% 2%;
+      font-size: clamp(4.5px, 1.1vw, 6.5px);
+      color: #555;
+    }
+
+    .app-nav-active {
+      background: #1b6ce5;
+      color: white;
+      padding: 2% 5%;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Columna Derecha del Hero */
+    .hero-right {
+      width: 63%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Barra Superior: Logotipo + Íconos Sociales */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 2.5%;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .logo-svg {
+      width: clamp(32px, 8.5vw, 48px);
+      height: auto;
+    }
+
+    .brand-name {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(16px, 4.3vw, 24px);
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    /* Íconos de contacto superiores derechos */
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2.3vw, 13px);
+    }
+
+    .social-link {
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      transform: scale(1.12);
+      opacity: 0.85;
+    }
+
+    .social-link svg {
+      width: clamp(14px, 3.6vw, 20px);
+      height: clamp(14px, 3.6vw, 20px);
+    }
+
+    /* Titular Principal + Selector de Idioma */
+    .hero-headline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 7%;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: clamp(34px, 9.2vw, 52px);
+      line-height: 0.96;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Botón y Menú Selector de Idiomas */
+    .lang-wrapper {
+      position: relative;
+      margin-top: 2%;
+      z-index: 50;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.06);
+    }
+
+    .lang-btn svg {
+      width: clamp(26px, 6.8vw, 38px);
+      height: clamp(26px, 6.8vw, 38px);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 110%;
+      right: 0;
+      background: rgba(19, 32, 52, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 6px;
+      min-width: 145px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lang-dropdown.active {
+      display: flex;
+      animation: fadeInDown 0.18s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lang-option {
+      background: transparent;
+      border: none;
+      color: #e4eaf2;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      text-align: left;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .lang-option.selected {
+      background: #1b6ce5;
+      color: #ffffff;
+    }
+
+    /* ================= SECCIÓN 2: INNOVACIÓN Y TRANSPORTE ================= */
+    .innovation-section {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, rgba(226, 231, 236, 0.92) 0%, rgba(212, 218, 224, 0.94) 100%),
+              url('https://c.files.bbci.co.uk/D159/production/_97039535_caracas.jpg') center/cover no-repeat;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+    .media-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+/* Tren Metro de Caracas / Moderno a la izquierda */
+.train-cutout {
+  width: 20% !important;
+  height: auto !important;
+  position: relative !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-left: -4px !important;
+  margin-right: -20px !important;
+  z-index: 2 !important;
+}
+
+.train-cutout img {
+  width: 90% !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+/* 3 Tarjetas de Plazas / Calles con Tótems */
+.city-cards {
+  display: flex;
+  flex: 1;
+  height: 155px;
+  gap: 10px;
+}
+    .city-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      background: #2c3e50;
+    }
+
+    .city-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Mini tótem superpuesto en cada foto urbana para fidelidad visual */
+    .mini-totem-badge {
+      position: absolute;
+      bottom: 8%;
+      right: 12%;
+      width: 24%;
+      height: 56%;
+      background: linear-gradient(180deg, #1b2838 0%, #0d1520 100%);
+      border: 1.5px solid #8ea2b8;
+      border-radius: 3px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      padding: 2px;
+    }
+
+    .mini-totem-screen {
+      flex: 1;
+      background: linear-gradient(135deg, #1e5799 0%, #2989d8 50%, #207cca 100%);
+      border-radius: 1px;
+    }
+
+    .innovation-headline-box {
+  position: static !important;
+  width: 100% !important;
+  text-align: center !important;
+  margin-top: 20px !important;
+}
+
+    .innovation-title {
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: clamp(28px, 7.6vw, 43px);
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= SECCIÓN 3: ECOSISTEMA DE TÓTEMS INTERACTIVOS ================= */
+    .totems-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 562 / 316;
+      background: linear-gradient(180deg, rgba(22, 36, 56, 0.91) 0%, rgba(16, 28, 45, 0.96) 100%),
+                  url('https://c.files.bbci.co.uk/D159/production/_97039535_caracas.jpg') center/cover no-repeat;
+      padding: 4.5% 4.5% 0 4.5%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .totems-section-title {
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: clamp(13px, 3.3vw, 18.5px);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 3%;
+    }
+
+    .totems-diagram {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 38% 36% 26%;
+      align-items: end;
+    }
+
+    /* Columna Izquierda: Tótem frontal grande + Tótem Modo Reposo */
+    .col-left-totems {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .totem-front-large {
+      width: 52%;
+      height: 82%;
+      background: linear-gradient(180deg, #b8c2cc 0%, #8f9ba8 100%);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      padding: 4% 4% 0 4%;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+      z-index: 3;
+    }
+
+    .totem-front-screen {
+      width: 100%;
+      height: 100%;
+      background: #1c2430;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      border: 2px solid #2b3544;
+    }
+
+    .totem-reposo-group {
+      position: absolute;
+      left: 44%;
+      top: 4%;
+      width: 105%;
+      display: flex;
+      align-items: flex-start;
+      gap: 6%;
+      z-index: 2;
+    }
+
+    .totem-3d {
+      width: 34%;
+      aspect-ratio: 1 / 2.15;
+      background: linear-gradient(135deg, #cfd8e3 0%, #8b99a8 100%);
+      border-radius: 6px;
+      padding: 3%;
+      box-shadow: -4px 6px 14px rgba(0,0,0,0.45);
+      transform: perspective(300px) rotateY(14deg);
+    }
+
+    .totem-3d-screen-ad {
+      width: 100%;
+      height: 76%;
+      background: linear-gradient(180deg, #3b5998 0%, #8b5cf6 50%, #ec4899 100%);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .totem-3d-screen-ad img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .info-block {
+      color: #ffffff;
+      max-width: 62%;
+    }
+
+    .info-title {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: clamp(6.5px, 1.65vw, 9.5px);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 3px;
+    }
+
+    .info-desc {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(5px, 1.2vw, 7px);
+      line-height: 1.28;
+      color: #cbd5e1;
+    }
+
+    /* Columna Central: Persona caminando + Tótem Transición + Tótem Interactivo */
+    .col-center-totems {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .interactive-top-row {
+      position: absolute;
+      top: -2%;
+      left: 8%;
+      width: 112%;
+      display: flex;
+      align-items: flex-start;
+      gap: 6%;
+      z-index: 4;
+    }
+
+    .totem-3d-screen-ui {
+      width: 100%;
+      height: 76%;
+      background: #172a45;
+      border-radius: 3px;
+      padding: 12% 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ui-line {
+      height: 14%;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+    }
+
+    .voice-wave-box {
+      margin-top: 6%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 14px;
+      margin-bottom: 4px;
+    }
+
+    .wave-bars span {
+      display: block;
+      width: 2px;
+      background: #60a5fa;
+      border-radius: 2px;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      color: #18273e;
+      font-size: clamp(5px, 1.2vw, 7px);
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .transition-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4%;
+      margin-bottom: 8%;
+      margin-left: -14%;
+      z-index: 5;
+    }
+
+    .person-svg {
+      width: 24%;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .totem-transition {
+      width: 28%;
+      aspect-ratio: 1 / 2.1;
+      background: linear-gradient(135deg, #cfd8e3 0%, #8b99a8 100%);
+      border-radius: 6px;
+      padding: 2.5%;
+      box-shadow: -4px 6px 14px rgba(0,0,0,0.5);
+      transform: perspective(300px) rotateY(14deg);
+    }
+
+    .totem-transition-map {
+      width: 100%;
+      height: 76%;
+      background: linear-gradient(135deg, #0f2942 0%, #1e4d7b 100%);
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .totem-transition-map::after {
+      content: "";
+      position: absolute;
+      inset: 15%;
+      border: 1.5px solid #38bdf8;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    .transition-text {
+      max-width: 46%;
+      padding-bottom: 4%;
+    }
+
+    /* Columna Derecha: Código QR + Escanea y Guarda */
+    .col-right-qr {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: right;
+      padding-bottom: 8%;
+    }
+
+    .qr-box {
+      width: 58%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      padding: 5%;
+      border-radius: 4px;
+      margin-bottom: 8%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-title {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: clamp(6px, 1.5vw, 8.5px);
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 5%;
+    }
+
+    .qr-desc {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(4.8px, 1.15vw, 6.8px);
+      color: #cbd5e1;
+      line-height: 1.28;
+    }
+
+    /* ================= SECCIÓN 4: FOOTER ================= */
+    .footer-section {
+      width: 100%;
+      aspect-ratio: 562 / 44;
+      background-color: var(--bg-footer);
+      padding: 0 4.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .copyright-text {
+      font-family: var(--font-body);
+      font-size: clamp(7.5px, 1.95vw, 11px);
+      font-weight: 600;
+      color: #18273e;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-logo-svg {
+      width: clamp(22px, 5.5vw, 32px);
+      height: auto;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(4.5px, 1.1vw, 6.5px);
+      font-weight: 700;
+      color: #18273e;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+.logo-img {
+  width: 165px;
+  height: auto;
+  display: block;
+	}
+.hero-right h1.hero-title {
+  font-size: 55px !important;
+  line-height: 0.92 !important;
+	}
+.totem-img-1 {
+  width: 95px;
+  height: auto;
+  object-fit: contain;
+	}
+
+.totem-img-2, .totem-img-3 {
+  width: 60px !important;
+  max-width: 60px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+	}
+
+.totem-img-4 {
+  width: 85px !important;
+  max-width: 85px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+	}
+.transition-text .info-title {
+  color: #ffffff !important;
+	}
+.col-left-totems {
+  transform: translateX(-30px) !important;
+	}
+.col-left-totems .info-block,
+.col-left-totems .info-title,
+.col-left-totems .info-desc {
+  width: 98px !important;
+  max-width: 98px !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+	}
+  </style>
+</head>
+<body>
+
+  <main class="page-canvas">
+    
+    <!-- ================= SECCIÓN 1: HERO ================= -->
+    <section class="hero-section">
+      <!-- Mockup Smartphone Izquierdo -->
+      <img src="IMG_5412.PNG" alt="Mockup de RutApp" class="phone-mockup-img" />
+
+      <!-- Columna Derecha: Logo, Redes, Titular y Selector de Idiomas -->
+      <div class="hero-right">
+        <header class="top-bar">
+          <!-- Logotipo RutApp -->
+          <a href="#" class="brand-logo" aria-label="RutApp Inicio">
+           <img src="logo.PNG" alt="RutApp Logo" class="logo-img"/>
+	</a>
+
+          <!-- Íconos Superiores Derechos -->
+          <div class="social-icons">
+            <!-- Teléfono -->
+            <a href="tel:04147627565" class="social-link" title="Llamar al 04147627565" aria-label="Llamar al 04147627565">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/rutapp.ve?avpt=MXVoMnY5cXpzbWU5dQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram RutApp" aria-label="Instagram RutApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/message/SKJVOCJLSQYTI1" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp RutApp" aria-label="WhatsApp RutApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
+                <path d="M9.5 9.5c.3 1.5 1.8 3.2 3.5 3.8l1.2-1c.3-.2.7-.2 1 0l1.3.8c.3.2.4.6.2.9-.5.9-1.5 1.4-2.5 1.2-2.7-.5-5.2-3-5.7-5.7-.2-1 .3-2 1.2-2.5.3-.2.7-.1.9.2l.8 1.3c.2.3.2.7 0 1l-.9 1z" fill="currentColor" stroke="none"></path>
+              </svg>
+            </a>
+          </div>
+        </header>
+
+        <!-- Titular + Ícono Selector de Idioma -->
+        <div class="hero-headline-row">
+          <h1 class="hero-title" data-i18n="heroTitle">TU RUTA<br>TU RITMO<br>TU CIUDAD</h1>
+
+          <!-- Selector de Idiomas A / 文 -->
+          <div class="lang-wrapper">
+            <button type="button" class="lang-btn" id="langToggleBtn" aria-haspopup="true" aria-expanded="false" title="Cambiar idioma">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Burbuja izquierda (A) -->
+                <path d="M6 17C6 14.7909 7.79086 13 10 13H24C26.2091 13 28 14.7909 28 17V29C28 31.2091 26.2091 33 24 33H15L9 38V33H10C7.79086 33 6 31.2091 6 29V17Z"/>
+                <path d="M13 27L17 18L21 27M14.2 24.5H19.8"/>
+                <!-- Burbuja derecha (文) -->
+                <path d="M22 13V10C22 7.79086 23.7909 6 26 6H38C40.2091 6 42 7.79086 42 10V21C42 23.2091 40.2091 25 38 25H37V30L31 25H28"/>
+                <path d="M32 10V12.5M27.5 12.5H36.5M34.5 12.5C34 16 31.5 19 29 20.5M30.5 15C32 17.2 34.2 19 36.5 20.2"/>
+              </svg>
+            </button>
+
+            <div class="lang-dropdown" id="langDropdown" role="menu">
+              <button type="button" class="lang-option selected" data-lang="es" role="menuitem">
+                <span>Español</span><span>✓</span>
+              </button>
+              <button type="button" class="lang-option" data-lang="en" role="menuitem">
+                <span>English</span><span></span>
+              </button>
+              <button type="button" class="lang-option" data-lang="pt" role="menuitem">
+                <span>Português</span><span></span>
+              </button>
+              <button type="button" class="lang-option" data-lang="ru" role="menuitem">
+                <span>Русский</span><span></span>
+              </button>
+              <button type="button" class="lang-option" data-lang="it" role="menuitem">
+                <span>Italiano</span><span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 2: INNOVACIÓN Y CIUDAD ================= -->
+    <section class="innovation-section">
+      
+        <!-- 3 Escenarios Urbanos con Tótems -->
+    <div class="city-cards">
+      <div class="city-card">
+        <img src="IMG_5305.JPG.jpeg" alt="Bulevar urbano con tótem digital" />
+      </div>
+      <div class="city-card">
+        <img src="IMG_5310.JPG.jpeg" alt="Plaza histórica con tótem RutApp" />
+      </div>
+      <div class="city-card">
+        <img src="IMG_5311.JPG.jpeg" alt="Avenida principal con parada inteligente" />
+      </div>
+    </div>
+
+      <div class="innovation-headline-box">
+        <h2 class="innovation-title" data-i18n="innovationTitle">LA INNOVACIÓN<br>LLEGÓ PARA QUEDARSE</h2>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 3: ECOSISTEMA DE TÓTEMS ================= -->
+    <section class="totems-section">
+      <h2 class="totems-section-title" data-i18n="workTitle">TU MOVILIDAD ES NUESTRO TRABAJO</h2>
+
+      <div class="totems-diagram">
+        <!-- Columna 1: Tótem Frontal + Modo Reposo -->
+        <div class="col-left-totems">
+         <img src="IMG_5416.PNG" alt="Tótem frontal" class="totem-img-1" />
+
+          <div class="totem-reposo-group">
+            <img src="IMG_5417.PNG" alt="Tótem Modo Reposo" class="totem-img-2" />
+            <div class="info-block">
+              <div class="info-title" data-i18n="idleTitle">MODO REPOSO</div>
+              <p class="info-desc" data-i18n="idleDesc">Pantalla completa mostrando publicidad y generando ingresos comerciales para autosustentar la red.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: Modo Interactivo + Transición -->
+        <div class="col-center-totems">
+          <div class="interactive-top-row">
+            <img src="IMG_5419.PNG" alt="Tótem Modo Interactivo" class="totem-img-3" />
+            <div class="info-block">
+              <div class="info-title" data-i18n="interactiveTitle">MODO INTERACTIVO</div>
+              <p class="info-desc" data-i18n="interactiveDesc">La IA pausa la pauta y saluda: “¡Hola! ¿A dónde quieres ir hoy?”. Al alejarse el usuario, la sesión se destruye por privacidad.</p>
+
+              <div class="voice-wave-box">
+                <div class="wave-bars">
+                  <span style="height:5px"></span>
+                  <span style="height:11px"></span>
+                  <span style="height:14px"></span>
+                  <span style="height:8px"></span>
+                  <span style="height:13px"></span>
+                  <span style="height:6px"></span>
+                </div>
+                <div class="speech-bubble" data-i18n="aiGreeting">“¡Hola!¿A dónde<br>quieres ir hoy?”</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transition-bottom-row">
+            <!-- Silueta de usuario acercándose -->
+            <img src="IMG_5418.PNG" alt="Tótem Transición" class="totem-img-4" />
+            
+            <div class="transition-text">
+              <div class="info-title" data-i18n="transitionTitle">TRANSICIÓN</div>
+              <p class="info-desc" data-i18n="transitionDesc">Detección de Proximidad Inteligente mediante sensores y visión computacional.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 3: Código QR -->
+        <div class="col-right-qr">
+          <div class="qr-box">
+            <!-- SVG QR Nítido -->
+            <svg viewBox="0 0 100 100" fill="#18273e" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 5h28v28H5V5zm5 5v18h18V10H10zm5 5h8v8h-8v-8zM67 5h28v28H67V5zm5 5v18h18V10H72zm5 5h8v8h-8v-8zM5 67h28v28H5V67zm5 5v18h18V72H10zm5 5h8v8h-8v-8z"/>
+              <rect x="38" y="5" width="6" height="6"/><rect x="50" y="5" width="6" height="12"/><rect x="38" y="17" width="6" height="10"/>
+              <rect x="44" y="27" width="12" height="6"/><rect x="5" y="40" width="12" height="6"/><rect x="23" y="40" width="10" height="6"/>
+              <rect x="40" y="40" width="18" height="18"/><rect x="65" y="40" width="12" height="6"/><rect x="83" y="40" width="12" height="12"/>
+              <rect x="5" y="52" width="6" height="10"/><rect x="17" y="52" width="16" height="6"/><rect x="65" y="52" width="6" height="12"/>
+              <rect x="40" y="65" width="6" height="12"/><rect x="52" y="65" width="18" height="6"/><rect x="76" y="65" width="10" height="10"/>
+              <rect x="40" y="83" width="18" height="12"/><rect x="64" y="77" width="6" height="18"/><rect x="76" y="83" width="19" height="12"/>
+            </svg>
+          </div>
+          <div class="qr-title" data-i18n="qrTitle">¡ESCANEA Y<br>GUARDA TU RUTA!</div>
+          <p class="qr-desc" data-i18n="qrDesc">A través del código QR generado por tu parada podrás obtener y guardar tu ruta de forma indefinida en tu celular.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 4: FOOTER ================= -->
+    <footer class="footer-section">
+      <div class="copyright-text" data-i18n="copyright">© 2026 RutApp. Todos los derechos reservados.</div>
+
+      <div class="footer-brand">
+        <img src="IMG_5422.PNG" alt="RutApp Logo" style="width: 50px; height: auto; display: block;" />
+        <div class="footer-tagline" data-i18n="footerTagline">TU RUTA, TU RITMO, TU CIUDAD</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Diccionario completo de traducciones (Español por defecto + Inglés, Portugués, Ruso e Italiano)
+    const translations = {
+      es: {
+        heroTitle: "TU RUTA<br>TU RITMO<br>TU CIUDAD",
+        innovationTitle: "LA INNOVACIÓN<br>LLEGÓ PARA QUEDARSE",
+        workTitle: "TU MOVILIDAD ES NUESTRO TRABAJO",
+        idleTitle: "MODO REPOSO",
+        idleDesc: "Pantalla completa mostrando publicidad y generando ingresos comerciales para autosustentar la red.",
+        interactiveTitle: "MODO INTERACTIVO",
+        interactiveDesc: "La IA pausa la pauta y saluda: “¡Hola! ¿A dónde quieres ir hoy?”. Al alejarse el usuario, la sesión se destruye por privacidad.",
+        aiGreeting: "“¡Hola!¿A dónde<br>quieres ir hoy?”",
+        transitionTitle: "TRANSICIÓN",
+        transitionDesc: "Detección de Proximidad Inteligente mediante sensores y visión computacional.",
+        qrTitle: "¡ESCANEA Y<br>GUARDA TU RUTA!",
+        qrDesc: "A través del código QR generado por tu parada podrás obtener y guardar tu ruta de forma indefinida en tu celular.",
+        copyright: "© 2026 RutApp. Todos los derechos reservados.",
+        footerTagline: "TU RUTA, TU RITMO, TU CIUDAD",
+        appGreeting: "¡Hola, Carlos!",
+        appSubgreeting: "¿A dónde te llevamos hoy?",
+        appSearch: "¿A dónde vamos? Busca rutas, paradas...",
+        appBalanceLabel: "SALDO DISPONIBLE",
+        appTopup: "+ Recargar",
+        appPay: "Pagar pasaje",
+        appPlan: "Planificar ruta",
+        appNavHome: "Inicio",
+        appNavRoutes: "Rutas",
+        appNavCard: "Tarjeta",
+        appNavProfile: "Perfil"
+      },
+      en: {
+        heroTitle: "YOUR ROUTE<br>YOUR RHYTHM<br>YOUR CITY",
+        innovationTitle: "INNOVATION<br>IS HERE TO STAY",
+        workTitle: "YOUR MOBILITY IS OUR JOB",
+        idleTitle: "IDLE MODE",
+        idleDesc: "Full screen displaying advertising and generating commercial revenue to self-sustain the network.",
+        interactiveTitle: "INTERACTIVE MODE",
+        interactiveDesc: "AI pauses the ad and greets: “Hello! Where do you want to go today?”. When the user walks away, the session is destroyed for privacy.",
+        aiGreeting: "“Hello! Where do<br>you want to go today?”",
+        transitionTitle: "TRANSITION",
+        transitionDesc: "Smart Proximity Detection through sensors and computer vision.",
+        qrTitle: "SCAN AND<br>SAVE YOUR ROUTE!",
+        qrDesc: "Through the QR code generated by your stop, you can obtain and save your route indefinitely on your phone.",
+        copyright: "© 2026 RutApp. All rights reserved.",
+        footerTagline: "YOUR ROUTE, YOUR RHYTHM, YOUR CITY",
+        appGreeting: "Hello, Carlos!",
+        appSubgreeting: "Where are we taking you today?",
+        appSearch: "Where to? Search routes, stops...",
+        appBalanceLabel: "AVAILABLE BALANCE",
+        appTopup: "+ Top up",
+        appPay: "Pay fare",
+        appPlan: "Plan route",
+        appNavHome: "Home",
+        appNavRoutes: "Routes",
+        appNavCard: "Card",
+        appNavProfile: "Profile"
+      },
+      pt: {
+        heroTitle: "SUA ROTA<br>SEU RITMO<br>SUA CIDADE",
+        innovationTitle: "A INOVAÇÃO<br>CHEGOU PARA FICAR",
+        workTitle: "SUA MOBILIDADE É O NOSSO TRABALHO",
+        idleTitle: "MODO REPOUSO",
+        idleDesc: "Tela cheia exibindo publicidade e gerando receitas comerciais para autossustentar a rede.",
+        interactiveTitle: "MODO INTERATIVO",
+        interactiveDesc: "A IA pausa o anúncio e saúda: “Olá! Para onde você quer ir hoje?”. Ao se afastar o usuário, a sessão é destruída por privacidade.",
+        aiGreeting: "“Olá! Para onde<br>você quer ir hoje?”",
+        transitionTitle: "TRANSIÇÃO",
+        transitionDesc: "Detecção Inteligente de Proximidade por meio de sensores e visão computacional.",
+        qrTitle: "ESCANEIE E<br>SALVE SUA ROTA!",
+        qrDesc: "Através do código QR gerado pelo seu ponto, você poderá obter e salvar sua rota indefinidamente no seu celular.",
+        copyright: "© 2026 RutApp. Todos os direitos reservados.",
+        footerTagline: "SUA ROTA, SEU RITMO, SUA CIDADE",
+        appGreeting: "Olá, Carlos!",
+        appSubgreeting: "Para onde te levamos hoje?",
+        appSearch: "Para onde vamos? Busque rotas, pontos...",
+        appBalanceLabel: "SALDO DISPONÍVEL",
+        appTopup: "+ Recarregar",
+        appPay: "Pagar passagem",
+        appPlan: "Planejar rota",
+        appNavHome: "Início",
+        appNavRoutes: "Rotas",
+        appNavCard: "Cartão",
+        appNavProfile: "Perfil"
+      },
+      ru: {
+        heroTitle: "ТВОЙ МАРШРУТ<br>ТВОЙ РИТМ<br>ТВОЙ ГОРОД",
+        innovationTitle: "ИННОВАЦИИ<br>ПРИШЛИ НАВСЕГДА",
+        workTitle: "ВАША МОБИЛЬНОСТЬ — НАША РАБОТА",
+        idleTitle: "РЕЖИМ ОЖИДАНИЯ",
+        idleDesc: "Полноэкранный показ рекламы и генерация коммерческого дохода для самообеспечения сети.",
+        interactiveTitle: "ИНТЕРАКТИВНЫЙ РЕЖИМ",
+        interactiveDesc: "ИИ ставит рекламу на паузу и приветствует: «Привет! Куда ты хочешь поехать сегодня?». Когда пользователь уходит, сессия удаляется для конфиденциальности.",
+        aiGreeting: "«Привет! Куда ты<br>хочешь поехать сегодня?»",
+        transitionTitle: "ПЕРЕХОД",
+        transitionDesc: "Интеллектуальное определение приближения с помощью датчиков и компьютерного зрения.",
+        qrTitle: "СКАНИРУЙ И<br>СОХРАНИ МАРШРУТ!",
+        qrDesc: "С помощью QR-кода, сгенерированного на вашей остановке, вы можете бессрочно сохранить маршрут в своем телефоне.",
+        copyright: "© 2026 RutApp. Все права защищены.",
+        footerTagline: "ТВОЙ МАРШРУТ, ТВОЙ РИТМ, ТВОЙ ГОРОД",
+        appGreeting: "Привет, Карлос!",
+        appSubgreeting: "Куда мы отправимся сегодня?",
+        appSearch: "Куда едем? Поиск маршрутов...",
+        appBalanceLabel: "ДОСТУПНЫЙ БАЛАНС",
+        appTopup: "+ Пополнить",
+        appPay: "Оплатить проезд",
+        appPlan: "Маршрут",
+        appNavHome: "Главная",
+        appNavRoutes: "Маршруты",
+        appNavCard: "Карта",
+        appNavProfile: "Профиль"
+      },
+      it: {
+        heroTitle: "IL TUO PERCORSO<br>IL TUO RITMO<br>LA TUA CITTÀ",
+        innovationTitle: "L'INNOVAZIONE<br>È ARRIVATA PER RESTARE",
+        workTitle: "LA TUA MOBILITÀ È IL NOSTRO LAVORO",
+        idleTitle: "MODALITÀ RIPOSO",
+        idleDesc: "Schermo intero che mostra pubblicità e genera entrate commerciali per autosostenere la rete.",
+        interactiveTitle: "MODALITÀ INTERATTIVA",
+        interactiveDesc: "L'IA mette in pausa lo spot e saluta: “Ciao! Dove vuoi andare oggi?”. Quando l'utente si allontana, la sessione viene distrutta per la privacy.",
+        aiGreeting: "“Ciao! Dove vuoi<br>andare oggi?”",
+        transitionTitle: "TRANSIZIONE",
+        transitionDesc: "Rilevamento Intelligente di Prossimità tramite sensori e visione artificiale.",
+        qrTitle: "SCANSIONA E<br>SALVA IL PERCORSO!",
+        qrDesc: "Tramite il codice QR generato dalla tua fermata potrai ottenere e salvare il tuo percorso a tempo indeterminato sul cellulare.",
+        copyright: "© 2026 RutApp. Tutti i diritti riservati.",
+        footerTagline: "IL TUO PERCORSO, IL TUO RITMO, LA TUA CITTÀ",
+        appGreeting: "Ciao, Carlos!",
+        appSubgreeting: "Dove ti portiamo oggi?",
+        appSearch: "Dove andiamo? Cerca linee, fermate...",
+        appBalanceLabel: "SALDO DISPONIBILE",
+        appTopup: "+ Ricarica",
+        appPay: "Paga biglietto",
+        appPlan: "Pianifica",
+        appNavHome: "Home",
+        appNavRoutes: "Linee",
+        appNavCard: "Carta",
+        appNavProfile: "Profilo"
+      }
+    };
+
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langDropdown = document.getElementById('langDropdown');
+    const langOptions = document.querySelectorAll('.lang-option');
+
+    // Abrir / cerrar menú desplegable de idiomas
+    langToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle('active');
+      langToggleBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Cerrar menú al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      if (!langDropdown.contains(e.target) && !langToggleBtn.contains(e.target)) {
+        langDropdown.classList.remove('active');
+        langToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Cambiar idioma dinámicamente
+    function setLanguage(langCode) {
+      const dict = translations[langCode];
+      if (!dict) return;
+
+      document.documentElement.lang = langCode;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Actualizar estado visual de selección en el dropdown
+      langOptions.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-lang') === langCode;
+        btn.classList.toggle('selected', isSelected);
+        btn.querySelector('span:last-child').textContent = isSelected ? '✓' : '';
+      });
+
+      langDropdown.classList.remove('active');
+      langToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    langOptions.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedLang = btn.getAttribute('data-lang');
+        setLanguage(selectedLang);
+      });
+    });
+  </script>
+</body>
+</html>
